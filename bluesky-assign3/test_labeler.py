@@ -37,7 +37,8 @@ def main():
 
     labeler = AutomatedLabeler(client, args.labeler_inputs_dir)
 
-    urls = pd.read_csv(args.input_urls)
+    # urls = pd.read_csv(args.input_urls)
+    urls = pd.read_csv(args.input_urls, delimiter=';')
     num_correct, total = 0, urls.shape[0]
     for _index, row in urls.iterrows():
         url, expected_labels = row["URL"], json.loads(row["Labels"])
